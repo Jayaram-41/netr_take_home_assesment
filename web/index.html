@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Peakfuel · morning</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <div id="empty" class="empty hidden" hidden>
+    <p class="kicker">Peakfuel · QuickShelf</p>
+    <h1>No crawl yet.</h1>
+    <p>Start the mock, then run <code>python -m peakfuel crawl</code> and refresh.</p>
+  </div>
+
+  <header class="top">
+    <div>
+      <p class="kicker">Peakfuel · QuickShelf · first page (positions 1–8)</p>
+      <h1 id="title">Morning page</h1>
+    </div>
+    <div class="top-meta">
+      <label>City
+        <select id="city">
+          <option value="">All cities</option>
+        </select>
+      </label>
+      <p id="coverage-pill" class="pill">coverage —</p>
+    </div>
+  </header>
+
+  <section class="takeaway">
+    <p class="kicker">The takeaway</p>
+    <p id="headline" class="headline">Loading…</p>
+    <div class="stats" id="stats"></div>
+  </section>
+
+  <section class="chart-card">
+    <div class="section-head">
+      <h2>Organic vs sponsored</h2>
+      <p>Search-volume weighted share of first-page slots. Missing days are gaps, not zeros.</p>
+    </div>
+    <canvas id="trend" height="110"></canvas>
+  </section>
+
+  <div class="grid">
+    <section>
+      <div class="section-head">
+        <h2>Where we lost ground</h2>
+        <p>Last four days vs week one. Weighted by monthly searches.</p>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Keyword</th>
+            <th>Searches</th>
+            <th>Organic now</th>
+            <th>vs week 1</th>
+            <th>Sponsored now</th>
+          </tr>
+        </thead>
+        <tbody id="kw-body"></tbody>
+      </table>
+    </section>
+    <section>
+      <div class="section-head">
+        <h2>Who took the slots</h2>
+        <p>Volume-weighted first-page occupancy, organic.</p>
+      </div>
+      <canvas id="comp" height="180"></canvas>
+      <p id="comp-note" class="fine"></p>
+    </section>
+  </div>
+
+  <div class="grid">
+    <section>
+      <div class="section-head">
+        <h2>Stock to fix</h2>
+        <p>On the latest day, Peakfuel SKUs sitting on page 1 but out of stock — they cannot sell there. One-off earlier OOS is ignored.</p>
+      </div>
+      <table>
+        <thead>
+          <tr><th>From</th><th>Store</th><th>Product</th><th>Keyword</th><th>Pos</th></tr>
+        </thead>
+        <tbody id="stock-body"></tbody>
+      </table>
+    </section>
+    <section>
+      <div class="section-head">
+        <h2>Can we trust this?</h2>
+        <p>Unmeasured is not zero. Empty SERPs are not Peakfuel at 0%.</p>
+      </div>
+      <ul id="findings" class="findings"></ul>
+    </section>
+  </div>
+
+  <section class="ask">
+    <div class="section-head">
+      <h2>Ask</h2>
+      <p>Answers come from the same tools as this page. Evidence is shown underneath.</p>
+    </div>
+    <div class="chips" id="chips">
+      <button type="button">how did we do on protein bar this week?</button>
+      <button type="button">what is out of stock?</button>
+      <button type="button">who took our slots in Bengaluru?</button>
+      <button type="button">what wasn’t measured?</button>
+    </div>
+    <form id="ask-form">
+      <input id="q" name="q" autocomplete="off" placeholder="Ask in plain English…" />
+      <button type="submit">Ask</button>
+    </form>
+    <div id="ask-out" class="ask-out hidden">
+      <p id="ask-answer"></p>
+      <p class="fine" id="ask-mode"></p>
+      <details>
+        <summary>How we know (tool evidence)</summary>
+        <pre id="ask-ev"></pre>
+      </details>
+    </div>
+  </section>
+
+  <footer>
+    Organic and sponsored are never mixed. Share = Peakfuel slots / channel slots on positions 1–8, weighted by monthly searches, over measured cells only.
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

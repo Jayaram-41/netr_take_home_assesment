@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Peakfuel · Zepto first page</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink: #161410;
+      --muted: #6b6458;
+      --paper: #f4efe6;
+      --card: #fffdf8;
+      --line: #e2d9c8;
+      --organic: #1f6b4a;
+      --sponsored: #b45309;
+      --accent: #c4f25a;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: Outfit, system-ui, sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 32px 24px 80px;
+    }
+    h1 { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; font-size: 2.1rem; margin: 0; }
+    .kicker {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 0 0 8px;
+    }
+    .top { display: flex; justify-content: space-between; gap: 16px; align-items: flex-end; margin-bottom: 20px; border-bottom: 1px solid var(--line); padding-bottom: 20px; }
+    .filters { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 16px; align-items: end; }
+    label { font-size: 0.8rem; color: var(--muted); display: flex; flex-direction: column; gap: 4px; }
+    select, input, button {
+      font: inherit;
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--ink);
+      border-radius: 8px;
+      padding: 8px 10px;
+    }
+    input[type="search"] { min-width: 220px; }
+    button { cursor: pointer; background: var(--ink); color: var(--accent); border-color: var(--ink); }
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 20px; }
+    .stat { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+    .stat .n { font-size: 1.45rem; font-variant-numeric: tabular-nums; }
+    .stat .l { color: var(--muted); font-size: 0.75rem; margin-top: 4px; }
+    .table-wrap { background: var(--card); border: 1px solid var(--line); border-radius: 16px; overflow: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    th { text-align: left; color: var(--muted); font-weight: 500; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.04em; position: sticky; top: 0; background: var(--card); }
+    td, th { padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    .product { max-width: 340px; }
+    .mono { font-family: "IBM Plex Mono", monospace; font-size: 0.75rem; }
+    .yes { color: var(--sponsored); font-weight: 600; }
+    .no { color: var(--organic); }
+    .oos { color: #9f1239; }
+    .pager { display: flex; justify-content: space-between; align-items: center; padding: 12px 4px 0; color: var(--muted); font-size: 0.85rem; }
+    .err { color: #9f1239; }
+    @media (max-width: 860px) {
+      .stats { grid-template-columns: 1fr 1fr; }
+      .top { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div>
+      <p class="kicker">Part 1 · Zepto · Bengaluru</p>
+      <h1>First-page search</h1>
+    </div>
+    <p class="kicker" id="stamp">loading…</p>
+  </header>
+
+  <div class="filters">
+    <label>Locality
+      <select id="locality"><option value="">All</option></select>
+    </label>
+    <label>Keyword
+      <select id="keyword"><option value="">All</option></select>
+    </label>
+    <label>Sponsored
+      <select id="sponsored">
+        <option value="">All</option>
+        <option value="yes">Yes</option>
+        <option value="no">No</option>
+      </select>
+    </label>
+    <label>Search
+      <input id="q" type="search" placeholder="brand or product" />
+    </label>
+  </div>
+
+  <div class="stats" id="stats"></div>
+  <p id="error" class="err" hidden></p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Locality</th>
+          <th>Keyword</th>
+          <th>Pos</th>
+          <th>Product</th>
+          <th>Brand</th>
+          <th>Sponsored</th>
+          <th>Price</th>
+          <th>Stock</th>
+          <th>Units</th>
+          <th>Store</th>
+        </tr>
+      </thead>
+      <tbody id="body"></tbody>
+    </table>
+  </div>
+  <div class="pager">
+    <span id="page-info"></span>
+    <span>
+      <button type="button" id="prev">Prev</button>
+      <button type="button" id="next">Next</button>
+    </span>
+  </div>
+
+  <script>
+    const PAGE = 50;
+    const state = { rows: [], page: 0 };
+
+    function parseCSV(text) {
+      const rows = [];
+      let row = [], field = "", inQuotes = false;
+      for (let i = 0; i < text.length; i++) {
+        const c = text[i];
+        if (inQuotes) {
+          if (c === '"') {
+            if (text[i + 1] === '"') { field += '"'; i++; }
+            else inQuotes = false;
+          } else field += c;
+        } else if (c === '"') inQuotes = true;
+        else if (c === ",") { row.push(field); field = ""; }
+        else if (c === "\n" || c === "\r") {
+          if (c === "\r" && text[i + 1] === "\n") i++;
+          row.push(field); field = "";
+          if (row.some((x) => x !== "")) rows.push(row);
+          row = [];
+        } else field += c;
+      }
+      if (field.length || row.length) { row.push(field); rows.push(row); }
+      const header = rows.shift();
+      return rows.map((r) => Object.fromEntries(header.map((h, i) => [h, r[i] ?? ""])));
+    }
+
+    function unique(key) {
+      return [...new Set(state.rows.map((r) => r[key]))].sort();
+    }
+
+    function filtered() {
+      const loc = document.getElementById("locality").value;
+      const kw = document.getElementById("keyword").value;
+      const sp = document.getElementById("sponsored").value;
+      const q = document.getElementById("q").value.trim().toLowerCase();
+      return state.rows.filter((r) => {
+        if (loc && r.locality !== loc) return false;
+        if (kw && r.keyword !== kw) return false;
+        if (sp && r.sponsored !== sp) return false;
+        if (q && !(`${r.product} ${r.brand}`).toLowerCase().includes(q)) return false;
+        return true;
+      });
+    }
+
+    function rupees(v) {
+      const n = Number(v);
+      if (Number.isNaN(n)) return v || "—";
+      return "₹" + Math.round(n);
+    }
+
+    function render() {
+      const rows = filtered();
+      const pages = Math.max(1, Math.ceil(rows.length / PAGE));
+      if (state.page >= pages) state.page = pages - 1;
+      const slice = rows.slice(state.page * PAGE, (state.page + 1) * PAGE);
+      const sponsored = rows.filter((r) => r.sponsored === "yes").length;
+      const oos = rows.filter((r) => r.in_stock === "no").length;
+      document.getElementById("stats").innerHTML = [
+        ["Rows", rows.length.toLocaleString("en-IN")],
+        ["Sponsored", sponsored.toLocaleString("en-IN")],
+        ["Organic", (rows.length - sponsored).toLocaleString("en-IN")],
+        ["Out of stock", oos.toLocaleString("en-IN")],
+      ].map(([l, n]) => `<div class="stat"><div class="n">${n}</div><div class="l">${l}</div></div>`).join("");
+
+      document.getElementById("body").innerHTML = slice.map((r) => `
+        <tr>
+          <td>${r.locality}</td>
+          <td>${r.keyword}</td>
+          <td>${r.position}</td>
+          <td class="product">${r.product}</td>
+          <td>${r.brand}</td>
+          <td class="${r.sponsored === "yes" ? "yes" : "no"}">${r.sponsored}</td>
+          <td>${rupees(r.price)}</td>
+          <td class="${r.in_stock === "no" ? "oos" : ""}">${r.in_stock}</td>
+          <td>${r.units_available}</td>
+          <td class="mono" title="${r.store_id}">${(r.store_id || "").slice(0, 8)}</td>
+        </tr>
+      `).join("") || `<tr><td colspan="10">No rows match.</td></tr>`;
+
+      document.getElementById("page-info").textContent =
+        `page ${state.page + 1} / ${pages} · showing ${slice.length} of ${rows.length}`;
+    }
+
+    function fillSelect(id, values) {
+      const el = document.getElementById(id);
+      for (const v of values) {
+        const o = document.createElement("option");
+        o.value = v; o.textContent = v;
+        el.appendChild(o);
+      }
+    }
+
+    ["locality", "keyword", "sponsored", "q"].forEach((id) => {
+      document.getElementById(id).addEventListener("input", () => { state.page = 0; render(); });
+    });
+    document.getElementById("prev").onclick = () => { state.page = Math.max(0, state.page - 1); render(); };
+    document.getElementById("next").onclick = () => { state.page += 1; render(); };
+
+    fetch("zepto_search.csv")
+      .then((r) => { if (!r.ok) throw new Error("Could not load zepto_search.csv — run python part1/view.py"); return r.text(); })
+      .then((text) => {
+        state.rows = parseCSV(text);
+        fillSelect("locality", unique("locality"));
+        fillSelect("keyword", unique("keyword"));
+        const stamp = state.rows[0] && state.rows[0].crawled_at;
+        document.getElementById("stamp").textContent = stamp ? `crawled ${stamp}` : `${state.rows.length} rows`;
+        render();
+      })
+      .catch((err) => {
+        document.getElementById("error").hidden = false;
+        document.getElementById("error").textContent = err.message;
+      });
+  </script>
+</body>
+</html>

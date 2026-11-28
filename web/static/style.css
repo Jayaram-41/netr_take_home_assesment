@@ -1,0 +1,118 @@
+:root {
+  --ink: #161410;
+  --muted: #6b6458;
+  --paper: #f4efe6;
+  --card: #fffdf8;
+  --line: #e2d9c8;
+  --organic: #1f6b4a;
+  --sponsored: #b45309;
+  --bad: #9f1239;
+  --good: #1f6b4a;
+  --accent: #c4f25a;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: Outfit, system-ui, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 32px 24px 80px;
+}
+h1, h2 { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; margin: 0; }
+h1 { font-size: 2.2rem; letter-spacing: -0.02em; }
+h2 { font-size: 1.45rem; }
+.kicker {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0 0 8px;
+}
+.fine { color: var(--muted); font-size: 0.85rem; }
+.top, .section-head, .top-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: flex-end;
+}
+.top { margin-bottom: 28px; border-bottom: 1px solid var(--line); padding-bottom: 20px; }
+.top-meta { align-items: center; }
+label { font-size: 0.8rem; color: var(--muted); display: flex; flex-direction: column; gap: 4px; }
+select, input, button {
+  font: inherit;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--ink);
+  border-radius: 8px;
+  padding: 8px 10px;
+}
+button { cursor: pointer; background: var(--ink); color: var(--accent); border-color: var(--ink); }
+.pill {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.75rem;
+  background: var(--accent);
+  padding: 6px 10px;
+  border-radius: 999px;
+  margin: 0;
+}
+.takeaway {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 28px;
+  border-radius: 18px;
+  margin-bottom: 24px;
+}
+.takeaway .kicker { color: var(--accent); }
+.headline { font-family: "Instrument Serif", Georgia, serif; font-size: 1.65rem; line-height: 1.35; margin: 0 0 20px; }
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.stat {
+  background: #221e18;
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+.stat .n { font-size: 1.6rem; font-variant-numeric: tabular-nums; }
+.stat .l { color: #b7ae9f; font-size: 0.75rem; margin-top: 4px; }
+.stat.down .n { color: #fda4af; }
+.stat.up .n { color: var(--accent); }
+section { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px; margin-bottom: 20px; }
+.chart-card { padding-bottom: 12px; }
+.grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 20px; }
+table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+th { text-align: left; color: var(--muted); font-weight: 500; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.04em; }
+td, th { padding: 8px 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.delta.neg { color: var(--bad); }
+.delta.pos { color: var(--good); }
+.na { color: var(--muted); font-style: italic; }
+.findings { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; }
+.findings li {
+  border-left: 3px solid var(--line);
+  padding: 8px 12px;
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+.findings li.warning { border-color: var(--sponsored); }
+.findings li.blocker { border-color: var(--bad); }
+.findings li.info { border-color: var(--organic); }
+.ask form { display: flex; gap: 8px; margin: 12px 0; }
+.ask input { flex: 1; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.chips button { background: var(--paper); color: var(--ink); border-color: var(--line); font-size: 0.82rem; }
+.ask-out { background: var(--paper); border-radius: 12px; padding: 14px 16px; }
+.ask-out.hidden, .hidden { display: none; }
+.ask-out pre {
+  overflow: auto;
+  max-height: 280px;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.72rem;
+  white-space: pre-wrap;
+}
+.empty { padding: 80px 0; }
+code { font-family: "IBM Plex Mono", monospace; background: #efe7d8; padding: 2px 6px; border-radius: 4px; }
+footer { color: var(--muted); font-size: 0.82rem; line-height: 1.5; padding: 8px 4px; }
+@media (max-width: 860px) {
+  .grid, .stats { grid-template-columns: 1fr; }
+  .top, .section-head { flex-direction: column; align-items: flex-start; }
+}
