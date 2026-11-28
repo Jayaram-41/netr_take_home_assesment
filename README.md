@@ -2,7 +2,7 @@
 
 Netr founding-engineer take-home. **Part 1** is the live Zepto crawl. **Part 2** is Peakfuel on the QuickShelf mock.
 
-Part 1 brand: **Peakfuel**, same client as Part 2. I collected full first-page SERPs for the brief’s 10 keywords (not a single-seller slice) so I could see who actually occupies those searches on Zepto. Peakfuel itself does not appear in this crawl. [CONFIRM]
+Part 1: I did not filter to one Zepto brand. For each locality × keyword I kept every product on the first page — ads and organic — which is what `part1/zepto_search.csv` is. Peakfuel is the Part 2 client on the QuickShelf mock, not a live Zepto filter.
 
 Brand: **Peakfuel**. Platform: the QuickShelf mock in `docs/quickshelf_mock.py`. The brand manager gets one morning page: first-page visibility (positions 1–8), organic vs sponsored kept apart, search-volume weighting, stock, competitors, and an ask-box grounded in the same numbers.
 
