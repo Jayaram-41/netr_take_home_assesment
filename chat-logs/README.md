@@ -15,7 +15,7 @@ From the repo root:
 python chat-logs/export_cursor_logs.py
 ```
 
-That writes **`chatLogs.md`** at the repo root (and a copy here) so reviewers do not have to hunt a UUID filename. Cookies and JWTs from Zepto curls are redacted. Raw JSONL stays under `chat-logs/cursor/`.
+That writes **`chatLogs.md`** at the repo root so reviewers do not have to hunt a UUID filename. Cookies and JWTs from Zepto curls are redacted. Raw JSONL stays under `chat-logs/cursor/`.
 
 You can also copy-paste from Cursor: open the chat → … menu → export, and drop the file in this folder.
 

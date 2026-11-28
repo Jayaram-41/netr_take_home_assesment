@@ -13,10 +13,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = Path(__file__).resolve().parent / "cursor"
-EASY_NAMES = (
-    ROOT / "chatLogs.md",
-    Path(__file__).resolve().parent / "chatLogs.md",
-)
+EASY_NAME = ROOT / "chatLogs.md"
 
 CANDIDATES = [
     Path.home() / ".cursor" / "projects" / "c-Users-User-netr-homeassesment" / "agent-transcripts",
@@ -120,10 +117,8 @@ def main() -> None:
         print("wrote", (dest_dir / f.name).relative_to(OUT))
 
     if readable:
-        easy = "\n\n---\n\n".join(readable)
-        for dest in EASY_NAMES:
-            dest.write_text(easy, encoding="utf-8")
-            print("wrote", dest.relative_to(ROOT))
+        EASY_NAME.write_text("\n\n---\n\n".join(readable), encoding="utf-8")
+        print("wrote", EASY_NAME.relative_to(ROOT))
 
     for f in sorted(src.rglob("*.md")):
         rel = f.relative_to(src)

@@ -1,6 +1,6 @@
 # Chat logs in this submission
 
-**Open `chatLogs.md` in the project root** (also copied here as `chat-logs/chatLogs.md`).
+**Open `chatLogs.md` in the project root.**
 
 Raw JSONL is under `chat-logs/cursor/` if someone needs the full transcript.
 

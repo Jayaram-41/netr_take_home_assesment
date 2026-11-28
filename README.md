@@ -2,6 +2,8 @@
 
 Netr founding-engineer take-home. **Part 1** is the live Zepto crawl. **Part 2** is Peakfuel on the QuickShelf mock.
 
+Part 1 brand: **Peakfuel**, same client as Part 2. I collected full first-page SERPs for the brief’s 10 keywords (not a single-seller slice) so I could see who actually occupies those searches on Zepto. Peakfuel itself does not appear in this crawl. [CONFIRM]
+
 Brand: **Peakfuel**. Platform: the QuickShelf mock in `docs/quickshelf_mock.py`. The brand manager gets one morning page: first-page visibility (positions 1–8), organic vs sponsored kept apart, search-volume weighting, stock, competitors, and an ask-box grounded in the same numbers.
 
 ## How to run
@@ -105,11 +107,11 @@ Baseline = 1–7 Nov 2026. Recent = 11–14 Nov 2026. The drop-day callout is th
 
 ## Chat logs
 
-See **`chatLogs.md`** at the repo root. The brief asks for them; they are part of the submission, not an afterthought.
+See **`chatLogs.md`** at the repo root. Raw JSONL is under `chat-logs/cursor/`.
 
 ## Part 1
 
-Live Zepto first-page search for 3 Bengaluru localities (Koramangala, Whitefield, Yelahanka) × 10 keywords, via Zepto’s own BFF (`POST /user-search-service/api/v3/search`), not a headed browser. Results: `part1/zepto_search.csv`.
+Live Zepto first-page search for 3 Bengaluru localities (Koramangala, Whitefield, Yelahanka) × 10 keywords, via Zepto’s own BFF (`POST /user-search-service/api/v3/search`), not a headed browser. Results: `part1/zepto_search.csv`. Half-page notes: `part1/WRITEUP.md`. Redacted raw responses: `part1/raw_samples/`.
 
 ```bash
 python part1/view.py
